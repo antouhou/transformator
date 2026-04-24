@@ -468,6 +468,14 @@ impl Transform {
     pub fn rows_world(&self) -> [[f32; 4]; 4] {
         self.world_transform.to_arrays()
     }
+
+    pub fn as_bytes_world(&self) -> &[u8] {
+        bytemuck::bytes_of(&self.world_transform)
+    }
+
+    pub fn as_bytes_local(&self) -> &[u8] {
+        bytemuck::bytes_of(&self.local_transform)
+    }
 }
 
 #[cfg(test)]
